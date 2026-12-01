@@ -1,5 +1,4 @@
-// Steven Gonell
-// 11/13/2026
+
 import logo from '../assets/Logo.png'
 function Logo() {
     return (
