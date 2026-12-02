@@ -6,7 +6,6 @@ import AboutOwner from '../Components/AboutOwner'
 function About() {
     return (
         <div className="about-page">
-            <Navbar />
             <div className="about-layout">
                 <AboutHeader />
                 <AboutOwner />

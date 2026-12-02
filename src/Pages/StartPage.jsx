@@ -9,7 +9,6 @@ import CallToArms from "../Components/CallToArms"
 function StartPage() {
     return (
         <div>
-            <Navbar />
             <Logo />
             <Header />
             <Main />

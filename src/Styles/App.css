@@ -3,22 +3,16 @@
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Hanuman:wght@400;700&display=swap');
 
-* {
-    box-sizing: border-box;
-}
 
-body {
-    margin: 0;
-    color: #24231f;
-    background: #fffdf9;
-    font-family: "Outfit", sans-serif;
+html, body {
+  max-width: 100%;
+  overflow-x: clip; /* Fallback: overflow-x: hidden; */
 }
 
 .logo-image {
     display: block;
-    width: 70%;
+    width: 85%;
     height: auto;
-    max-height: 420px;
     object-fit: cover;
     border-radius: 14px;
 
@@ -301,13 +295,12 @@ img.Big-flower-image {
     align-items: center;
     display: flex;
     justify-content: center;
+    
 }
 .header-image{
     display: block;
-    width: 90%;
-    max-width: 1200px;
+    width: 85%;
     height: auto;
-    max-height: 620px;
     margin: 0 auto;
     object-fit: cover;
     border-radius: 14px;
@@ -323,7 +316,7 @@ img.Big-flower-image {
     font-family: 'Hanuman', sans-serif;
     display: inline-block;
     background-color: #FFC800;
-    border-radius: 20px;
+    border-radius: 8px;
     text-decoration: none;
     color: black;
     width: auto;
@@ -383,12 +376,12 @@ img.Big-flower-image {
 .End {
     display: flex;
     justify-content: center;
-    width: 130%;
+    width: 110%;
 }
 
 .bottom-image {
     display: block;
-    width: 100%;
+    width: 90%;
     height: auto;
     object-fit: cover;
 }
@@ -478,7 +471,7 @@ img.Big-flower-image {
     }
     .header-image {
         height: 50%;
-        width: 100%;
+        width: 85%;
     }
 }
 
@@ -505,7 +498,7 @@ img.Big-flower-image {
     }
     .header-image {
         height: 50%;
-        width: 100%;
+        width: 85%;
     }
 }
 
@@ -532,7 +525,7 @@ img.Big-flower-image {
     }
     .header-image {
         height: 50%;
-        width: 100%;
+        width: 85%;
     }
 }
 
@@ -556,9 +549,7 @@ body {
 
 .header-image {
     display: block;
-    width: min(100% - 3rem, 1200px);
     height: auto;
-    max-height: 620px;
     margin-inline: auto;
     object-fit: cover;
     border-radius: 14px;

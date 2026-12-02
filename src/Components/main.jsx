@@ -9,7 +9,7 @@ function Main() {
             <div className="main-text">
                 <p className="heading3">WHO WE ARE</p>
                 <h1 className="heading2">We're OurBlooms and we're here to help you find your floral story.</h1>
-                <Link className="About-us" to="/about">About Us</Link>
+                <Link className="About-us" to="/about">• ABOUT US</Link>
             </div>
             <div className="Carousel">
                 <img className="carousel-image" src={carouselImage} alt="Carousel" />
