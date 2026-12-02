@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { NavLink } from 'react-router-dom'
 import { useScreenSize } from '../Hooks/useScreenSize'
 import icons from '../assets/Icons.png'
+import account from '../assets/account.png'
 import '../Styles/Navbar.css'
 
 function Navbar() {
@@ -19,6 +20,7 @@ function Navbar() {
                     <li className="menu-item"><NavLink to="/menu" onClick={() => setIsMenuOpen(false)}>MENU</NavLink></li>
                     <li className="menu-item"><NavLink to="/about" onClick={() => setIsMenuOpen(false)}>ABOUT</NavLink></li>
                     <li className="menu-item"><NavLink to="/contact" onClick={() => setIsMenuOpen(false)}>CONTACT</NavLink></li>
+                    <li className="menu-item"><NavLink to="/signup" onClick={() => setIsMenuOpen(false)}><img src={account} alt="profile" /></NavLink></li>
                 </ul>
             )}
             <hr></hr>

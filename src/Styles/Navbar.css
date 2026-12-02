@@ -102,14 +102,12 @@ nav hr {
         top: 100%;
         right: 0;
         left: 0;
-        z-index: 1;
         flex-direction: column;
         align-items: flex-start;
         gap: 16px;
         margin: 0;
         padding: 16px;
         background: white;
-        box-shadow: 0 4px 8px rgb(0 0 0 / 10%);
         font-size: 14px;
     }
 }

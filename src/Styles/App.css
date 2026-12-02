@@ -2,22 +2,16 @@
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Hanuman:wght@400;700&display=swap');
 
-* {
-    box-sizing: border-box;
-}
 
-body {
-    margin: 0;
-    color: #24231f;
-    background: #fffdf9;
-    font-family: "Outfit", sans-serif;
+html, body {
+  max-width: 100%;
+  overflow-x: clip; /* Fallback: overflow-x: hidden; */
 }
 
 .logo-image {
     display: block;
-    width: 100%;
+    width: 85%;
     height: auto;
-    max-height: 420px;
     object-fit: cover;
     border-radius: 14px;
 
@@ -50,7 +44,7 @@ body {
 .seasonal-section,
 .services-section {
     display: grid;
-    grid-template-columns: 230px 1fr;
+    grid-template-columns: 230px 70%;
     gap: 24px;
     align-items: start;
     margin: 32px 0;
@@ -58,7 +52,7 @@ body {
 
 .seasonal-arrangements{
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 50%));
     gap: 24px;
     width: 100%;
     align-items: start;
@@ -67,7 +61,6 @@ body {
 .seasonal-item {
     display: flex;
     flex-direction: column;
-    align-items: stretch;
     gap: 8px;
 }
 
@@ -107,13 +100,12 @@ body {
 .services {
     display: flex;
     flex-direction: column;
-    gap: 1.5rem;
-    grid-template-columns: none;
+    gap: 2px;
 }
 
 .service-item {
     display: grid;
-    grid-template-columns: 1fr 240px;
+    grid-template-columns: 50% 240px;
     align-items: center;
     gap: 12px 24px;
     border-radius: 14px;
@@ -134,8 +126,8 @@ body {
     grid-column: 2;
     grid-row:1;
     display: block;
-    width: 100%;
-    height: 180px;
+    width: 140%;
+    height: auto;
     object-fit: cover;
     border-radius: 14px;
 }
@@ -158,12 +150,11 @@ body {
 
 .Stuff-list {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
     align-items: center;
     justify-content: center;
     text-align: center;
-    width: 90%;
-    max-width: 1200px;
+    width: 40%;
+    height: auto;
     margin: 24px auto 48px;
     gap: 12px;
 }
@@ -180,8 +171,8 @@ body {
 }
 .Stuff-image{
     display: block;
-    width: 100%;
-    height: 220px;
+    width:80%;
+    height: 70%;
     object-fit: cover;
     border-radius: 14px;
 }
@@ -303,13 +294,12 @@ img.Big-flower-image {
     align-items: center;
     display: flex;
     justify-content: center;
+    
 }
 .header-image{
     display: block;
-    width: 90%;
-    max-width: 1200px;
+    width: 85%;
     height: auto;
-    max-height: 620px;
     margin: 0 auto;
     object-fit: cover;
     border-radius: 14px;
@@ -320,12 +310,87 @@ img.Big-flower-image {
     display: flex;
     justify-content: center;
 }
+.Signup-container {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    width: min(90%, 460px);
+    margin: 48px auto;
+    padding: 32px;
+    border: 1px solid #eee9df;
+    border-radius: 16px;
+    background: transparent;
+}
+.Signup-container > .heading1 {
+    margin: 0;
+    font-size: 24px;
+}
+.Signup-container > .heading1:first-child {
+    color: #283d2f;
+    font-size: 36px;
+}
+.Sign-in-with-button {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    width: 80%;
+}
+.Sign-in-with-google {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 55%;
+    min-height: 48px;
+    border-radius: 10px;
+    background-color: #fff;
+    border: 1px solid #ccc;
+    cursor: pointer;
+}
+.google {
+    position: absolute;
+    top: 33%;
+    transform: translateX(240%);
+}
+.google img {
+    display: block;
+    width: 80%;
+    height: 80%;
+}
+.Form{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    background-color: transparent;
+}
+.inputs {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+    border: none;
+    padding:none;
+    background-color: transparent;
+    
+}
+.inputs input {
+    width: 100%;
+    min-height: 48px;
+    border:none;
+    border-bottom:1px solid black;
+    font: inherit;
+    background-color: transparent;
+}
 
 .About-us {
     font-family: 'Hanuman', sans-serif;
     display: inline-block;
     background-color: #FFC800;
-    border-radius: 20px;
+    border-radius: 8px;
     text-decoration: none;
     color: black;
     width: auto;
@@ -385,14 +450,13 @@ img.Big-flower-image {
 .End {
     display: flex;
     justify-content: center;
-    width: 100%;
+    width: 110%;
 }
 
 .bottom-image {
     display: block;
-    width: 100%;
+    width: 90%;
     height: auto;
-    max-height: 600px;
     object-fit: cover;
 }
 
@@ -481,7 +545,7 @@ img.Big-flower-image {
     }
     .header-image {
         height: 50%;
-        width: 100%;
+        width: 85%;
     }
 }
 
@@ -508,7 +572,7 @@ img.Big-flower-image {
     }
     .header-image {
         height: 50%;
-        width: 100%;
+        width: 85%;
     }
 }
 
@@ -535,7 +599,7 @@ img.Big-flower-image {
     }
     .header-image {
         height: 50%;
-        width: 100%;
+        width: 85%;
     }
 }
 
@@ -559,9 +623,7 @@ body {
 
 .header-image {
     display: block;
-    width: min(100% - 3rem, 1200px);
     height: auto;
-    max-height: 620px;
     margin-inline: auto;
     object-fit: cover;
     border-radius: 14px;

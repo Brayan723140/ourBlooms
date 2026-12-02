@@ -17,3 +17,5 @@ useEffect(() => {
 
 return width;
 }
+
+export default useScreenSize;
