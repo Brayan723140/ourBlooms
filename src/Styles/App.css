@@ -332,6 +332,64 @@ img.Big-flower-image {
     color: #283d2f;
     font-size: 36px;
 }
+.Signup-container {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    width: min(90%, 460px);
+    margin: 48px auto;
+    padding: 32px;
+    border: 1px solid #eee9df;
+    border-radius: 16px;
+    background: transparent;
+}
+.Signup-container > .heading1 {
+    margin: 0;
+    font-size: 24px;
+}
+.Signup-container {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    width: min(90%, 460px);
+    margin: 48px auto;
+    padding: 32px;
+    border: 1px solid #eee9df;
+    border-radius: 16px;
+    background: transparent;
+}
+.Signup-container > .heading1 {
+    margin: 0;
+    font-size: 24px;
+}
+.LogIn-container > .heading1:first-child {
+    color: #283d2f;
+    font-size: 36px;
+}
+.LogIn-container {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    width: min(90%, 460px);
+    margin: 48px auto;
+    padding: 32px;
+    border: 1px solid #eee9df;
+    border-radius: 16px;
+    background: transparent;
+}
+.LogIn-container > .heading1 {
+    margin: 0;
+    font-size: 24px;
+}
 .Sign-in-with-button {
     position: relative;
     display: flex;
