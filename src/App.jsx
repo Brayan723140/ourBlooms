@@ -1,10 +1,12 @@
 import './Styles/App.css'
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { Routes, Route } from 'react-router-dom'
 import StartPage from './Pages/StartPage'
 import Menu from './Pages/Menu'
 import About from './Pages/About'
 import Contact from './Pages/Contact'
 import NavBar from './Components/Navbar'
+import SignUp from './Pages/SignUp.jsx'
+
 function App() {
   return (
     <>
@@ -13,7 +15,8 @@ function App() {
         <Route path="/" element={<StartPage />} />
         <Route path="/menu" element={<Menu />} />
         <Route path="/about" element={<About />} />
-        <Route path="/contact" element={<Contact />} />
+        <Route path="/contact" element= {<Contact />} />
+        <Route path="/signup" element={<SignUp />} />
       </Routes>
     </>
   )

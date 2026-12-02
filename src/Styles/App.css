@@ -311,6 +311,81 @@ img.Big-flower-image {
     display: flex;
     justify-content: center;
 }
+.Signup-container {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    width: min(90%, 460px);
+    margin: 48px auto;
+    padding: 32px;
+    border: 1px solid #eee9df;
+    border-radius: 16px;
+    background: transparent;
+}
+.Signup-container > .heading1 {
+    margin: 0;
+    font-size: 24px;
+}
+.Signup-container > .heading1:first-child {
+    color: #283d2f;
+    font-size: 36px;
+}
+.Sign-in-with-button {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    width: 80%;
+}
+.Sign-in-with-google {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 55%;
+    min-height: 48px;
+    border-radius: 10px;
+    background-color: #fff;
+    border: 1px solid #ccc;
+    cursor: pointer;
+}
+.google {
+    position: absolute;
+    top: 33%;
+    transform: translateX(240%);
+}
+.google img {
+    display: block;
+    width: 80%;
+    height: 80%;
+}
+.Form{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    background-color: transparent;
+}
+.inputs {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+    border: none;
+    padding:none;
+    background-color: transparent;
+    
+}
+.inputs input {
+    width: 100%;
+    min-height: 48px;
+    border:none;
+    border-bottom:1px solid black;
+    font: inherit;
+    background-color: transparent;
+}
 
 .About-us {
     font-family: 'Hanuman', sans-serif;
