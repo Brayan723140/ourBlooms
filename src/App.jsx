@@ -7,6 +7,7 @@ import Contact from './Pages/Contact'
 import NavBar from './Components/Navbar'
 import SignUp from './Pages/SignUp.jsx'
 import Login from './Pages/Login.jsx'
+import Forgot from './Pages/Forgot.jsx'
 function App() {
   return (
     <>
@@ -18,7 +19,7 @@ function App() {
         <Route path="/contact" element= {<Contact />} />
         <Route path="/signup" element={<SignUp />} />
         <Route path="/login" element={<Login />} />
-
+        <Route path="/forgot" element={<Forgot />} />
       </Routes>
     </>
   )

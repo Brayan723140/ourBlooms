@@ -3,7 +3,7 @@ import '../Styles/App.css'
 
 function Login() {
   return (
-    <div>
+    <div className="login-page">
 
       <LogIn/>
     </div>

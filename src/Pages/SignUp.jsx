@@ -1,7 +1,11 @@
 import Signup from '../Components/Signup.jsx'
 
 function SignUp() {
-    return <Signup />
+    return (
+        <div className="signup-page">
+            <Signup />
+        </div>
+    )
 }
 
 export default SignUp

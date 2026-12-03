@@ -19,10 +19,13 @@ const [username, setUserName] = useState('')
                             onChange={(event) => setPassword(event.target.value)}
                             placeholder="PASSWORD" />
                     </div>
-                    <button className="About-us" type="submit">LOGIN</button>
-                    <div className="paragraph1">Dont have an account? <Link to="/signup">Sign up</Link></div>
+                    <div className="LogLink">
+                        <div className="paragraph1"><Link to="/forgot">Forgot  your password?</Link></div>
 
-                    <div className="paragraph1">Dont have an account? <Link to="/signup">Sign up</Link></div>
+                    <div className="paragraph1">Dont have an account? <Link to="/signup">Create One</Link></div>
+                    </div>
+
+                    <button className="About-us" type="submit">LOGIN</button>
 
                 </div>
             </div>
