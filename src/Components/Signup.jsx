@@ -2,12 +2,40 @@ import google from '../assets/google.png'
 import {useState} from 'react';
 import '../Styles/App.css'
 import { Link } from 'react-router-dom'
+import { supabase } from '../database/supabase.js'
+
 function Signup(){
     const [username, setUserName] = useState('')
     const [email, setEmail] = useState('')
     const [password, setPassword] = useState('')
+
+    async function handleSubmit(event) {
+        event.preventDefault()
+
+        const { error: signUpError } = await supabase.auth.signUp({
+            email,
+            password,
+            options: {
+                data: { username },
+            },
+        })
+
+        if (signUpError) {
+            console.error('Supabase sign-up failed:', signUpError.message)
+            return
+        }
+
+        const { error: submissionError } = await supabase
+            .from('signup_submissions')
+            .insert({ username: username.trim(), email: email.trim() })
+
+        if (submissionError) {
+            console.error('Saving sign-up details failed:', submissionError.message)
+        }
+    }
+
     return(
-    <form>
+    <form onSubmit={handleSubmit}>
         <div className="Signup-container">
             <div className="heading1">SIGN UP</div>
             <div className="Sign-in-with-button">
