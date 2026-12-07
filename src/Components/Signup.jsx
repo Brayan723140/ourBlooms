@@ -8,7 +8,10 @@ function Signup(){
     const [username, setUserName] = useState('')
     const [email, setEmail] = useState('')
     const [password, setPassword] = useState('')
+    const [confirmPassword, setConfirmPassword] = useState('')
     const [message, setMessage] = useState('')
+    const [agreed, setAgreed] = useState(false)
+
 
     async function handleSubmit(event) {
         event.preventDefault()
@@ -18,6 +21,15 @@ function Signup(){
             setMessage('Username must be between 1 and 50 characters.')
             return
         }
+        if (password !== confirmPassword) {
+            setMessage('Passwords do not match.')
+            return
+            }
+
+        if (!agreed) {
+            setMessage('You must agree to the terms to sign up.')
+            return
+}
 
         setMessage('')
 
@@ -44,7 +56,8 @@ function Signup(){
             return
         }
 
-        setMessage('Account created. Check your email to confirm your address.')
+        setMessage('Account created. ')
+
     }
 
     return(
@@ -67,9 +80,23 @@ function Signup(){
                     <input className="email" type="email" value={email}
                         onChange={(event) => setEmail(event.target.value)}
                         placeholder="EMAIL" />
-                    <input className="password" type="password" value={password}
-                        onChange={(event) => setPassword(event.target.value)}
-                        placeholder="PASSWORD" />
+                    <input className="password" type="password" value={password} required
+              onChange={(event) => setPassword(event.target.value)}
+              placeholder="PASSWORD"
+            />
+            <input
+              className="password"type="password" value={confirmPassword} required
+              onChange={(event) => setConfirmPassword(event.target.value)}
+              placeholder="CONFIRM PASSWORD"
+
+            />
+            <label className="checkbox-label">
+
+            <input type="checkbox" checked={agreed}
+                onChange={(e) => setAgreed(e.target.checked)}
+                />
+                <div className="paragraph"> I accept the terms and conditions  </div>
+                 </label>
                 </div>
                 <button className="About-us" type="submit">SUBMIT</button>
                 {message && <p role="status">{message}</p>}
