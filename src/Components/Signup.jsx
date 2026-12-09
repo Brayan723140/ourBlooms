@@ -11,6 +11,22 @@ function Signup(){
     const [confirmPassword, setConfirmPassword] = useState('')
     const [message, setMessage] = useState('')
     const [agreed, setAgreed] = useState(false)
+    const [googleSignInLoading, setGoogleSignInLoading] = useState(false)
+
+    async function handleGoogleSignIn() {
+        setMessage('')
+        setGoogleSignInLoading(true)
+
+        const { error } = await supabase.auth.signInWithOAuth({
+            provider: 'google',
+            options: { redirectTo: window.location.origin },
+        })
+
+        if (error) {
+            setMessage(`Google sign-in failed: ${error.message}`)
+            setGoogleSignInLoading(false)
+        }
+    }
 
 
     async function handleSubmit(event) {
@@ -65,7 +81,9 @@ function Signup(){
         <div className="Signup-container">
             <div className="heading1">SIGN UP</div>
             <div className="Sign-in-with-button">
-                <button className="Sign-in-with-google" type="button">Sign in with google</button>
+                <button className="Sign-in-with-google" type="button" onClick={handleGoogleSignIn} disabled={googleSignInLoading}>
+                    {googleSignInLoading ? 'Redirecting...' : 'Sign in with Google'}
+                </button>
                 <div className="google">
                     <img src={google} alt="google"></img>
                 </div>

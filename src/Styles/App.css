@@ -367,6 +367,21 @@ img.Big-flower-image {
     margin: 0;
     font-size: 24px;
 }
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px; 
+  cursor: pointer;
+}
+.checkbox-label input[type="checkbox"] {
+  width: 4%;
+  height: 4%;
+  margin: 0;
+  cursor: pointer;
+}
+.checkbox-label .paragraph2 {
+  margin: 0;
+}
 .LogIn-container > .heading1:first-child {
     color: #283d2f;
     font-size: 36px;
