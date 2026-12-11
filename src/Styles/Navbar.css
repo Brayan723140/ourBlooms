@@ -57,6 +57,32 @@ nav .name a:focus-visible {
     color: grey;
 }
 
+.nav-auth-button {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #24231f;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.nav-auth-button:hover,
+.nav-auth-button:focus-visible {
+    color: grey;
+}
+
+.nav-error {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    z-index: 1;
+    margin: 4px 0;
+    padding: 8px;
+    background: white;
+    color: #b42318;
+}
+
 nav hr {
     position: absolute;
     right: 0;

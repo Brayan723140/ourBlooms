@@ -1,36 +1,76 @@
-import {useState} from 'react';
+import { useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
 import '../Styles/App.css'
-import { Link } from 'react-router-dom'
+import { supabase } from '../database/supabase.js'
 
-function LogIn(){
-const [username, setUserName] = useState('')
+function LogIn() {
+    const [email, setEmail] = useState('')
     const [password, setPassword] = useState('')
-      return(
-    <form>
-            <div className="LogIn-container">
-                <div className="heading1">LOGIN</div>
+    const [message, setMessage] = useState('')
+    const [loading, setLoading] = useState(false)
+    const navigate = useNavigate()
 
+    async function handleSubmit(event) {
+        event.preventDefault()
+        setMessage('')
+        setLoading(true)
+
+        try {
+            const { error } = await supabase.auth.signInWithPassword({
+                email: email.trim(),
+                password,
+            })
+
+            if (error) {
+                setMessage(`Login failed: ${error.message}`)
+                return
+            }
+
+            navigate('/account')
+        } catch (error) {
+            setMessage(`Login failed: ${error instanceof Error ? error.message : 'Please try again.'}`)
+        } finally {
+            setLoading(false)
+        }
+    }
+
+    return (
+        <form onSubmit={handleSubmit}>
+            <div className="LogIn-container">
+                <h1 className="heading1">LOGIN</h1>
                 <div className="Form">
                     <div className="inputs">
-                        <input className="username" type="text" value={username}
-                            onChange={(event) => setUserName(event.target.value)}
-                            placeholder="USERNAME" />
-
-                        <input className="password" type="password" value={password}
+                        <input
+                            className="email"
+                            type="email"
+                            value={email}
+                            onChange={(event) => setEmail(event.target.value)}
+                            placeholder="EMAIL"
+                            autoComplete="email"
+                            required
+                        />
+                        <input
+                            className="password"
+                            type="password"
+                            value={password}
                             onChange={(event) => setPassword(event.target.value)}
-                            placeholder="PASSWORD" />
+                            placeholder="PASSWORD"
+                            autoComplete="current-password"
+                            required
+                        />
                     </div>
                     <div className="LogLink">
-                        <div className="paragraph1"><Link to="/forgot">Forgot  your password?</Link></div>
-
-                    <div className="paragraph1">Dont have an account? <Link to="/signup">Create One</Link></div>
+                        <div className="paragraph1"><Link to="/forgot">Forgot your password?</Link></div>
+                        <div className="paragraph1">Don't have an account? <Link to="/signup">Create one</Link></div>
                     </div>
-
-                    <button className="About-us" type="submit">LOGIN</button>
-
+                    <button className="About-us" type="submit" disabled={loading}>
+                        {loading ? 'LOGGING IN...' : 'LOGIN'}
+                    </button>
+                    {message && <p role="alert">{message}</p>}
                 </div>
             </div>
         </form>
     )
 }
+
 export default LogIn

@@ -410,27 +410,7 @@ img.Big-flower-image {
     justify-content: center;
     width: 80%;
 }
-.Sign-in-with-google {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 55%;
-    min-height: 48px;
-    border-radius: 10px;
-    background-color: #fff;
-    border: 1px solid #ccc;
-    cursor: pointer;
-}
-.google {
-    position: absolute;
-    top: 33%;
-    transform: translateX(240%);
-}
-.google img {
-    display: block;
-    width: 80%;
-    height: 80%;
-}
+
 .Form{
     display: flex;
     flex-direction: column;
@@ -817,5 +797,9 @@ body {
     background-size: 100% 100%;
     background-position: center;
     background-repeat: no-repeat;
+}
+
+.signup-form-page .Signup-container {
+    gap: 24px;
 }
 

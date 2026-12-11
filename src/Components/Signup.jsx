@@ -1,7 +1,6 @@
-import google from '../assets/google.png'
 import {useState} from 'react';
 import '../Styles/App.css'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { supabase } from '../database/supabase.js'
 
 function Signup(){
@@ -11,27 +10,14 @@ function Signup(){
     const [confirmPassword, setConfirmPassword] = useState('')
     const [message, setMessage] = useState('')
     const [agreed, setAgreed] = useState(false)
-    const [googleSignInLoading, setGoogleSignInLoading] = useState(false)
-
-    async function handleGoogleSignIn() {
-        setMessage('')
-        setGoogleSignInLoading(true)
-
-        const { error } = await supabase.auth.signInWithOAuth({
-            provider: 'google',
-            options: { redirectTo: window.location.origin },
-        })
-
-        if (error) {
-            setMessage(`Google sign-in failed: ${error.message}`)
-            setGoogleSignInLoading(false)
-        }
-    }
-
+    const [canResendConfirmation, setCanResendConfirmation] = useState(false)
+    const [loading, setLoading] = useState(false)
+    const navigate = useNavigate()
 
     async function handleSubmit(event) {
         event.preventDefault()
         const normalizedUsername = username.trim()
+        const normalizedEmail = email.trim()
 
         if (normalizedUsername.length < 1 || normalizedUsername.length > 50) {
             setMessage('Username must be between 1 and 50 characters.')
@@ -48,31 +34,76 @@ function Signup(){
 }
 
         setMessage('')
+setCanResendConfirmation(false)
+        setLoading(true)
 
-        const { error: signUpError } = await supabase.auth.signUp({
-            email,
-            password,
-            options: {
-                data: { username: normalizedUsername },
-            },
-        })
+        try {
+            const { data, error: signUpError } = await supabase.auth.signUp({
+                email: normalizedEmail,
+                password,
+                options: {
+                    data: { username: normalizedUsername },
+                    emailRedirectTo: `${window.location.origin}/confirmed`,
+                },
+            })
 
-        if (signUpError) {
-            setMessage(`Sign-up failed: ${signUpError.message}`)
-            return
+            if (signUpError) {
+                setCanResendConfirmation(/confirmation email/i.test(signUpError.message))
+                setMessage(`Sign-up failed: ${signUpError.message}`)
+                return
+            }
+
+            const { error: submissionError } = await supabase
+                .from('signup_submissions')
+                .insert({ username: normalizedUsername, email: normalizedEmail })
+
+            setCanResendConfirmation(!data.session)
+            if (submissionError) {
+                console.error('Saving sign-up details failed:', submissionError.message)
+                setMessage(
+                    data.session
+                        ? 'Your account was created, but saving the signup record failed.'
+                        : 'Your account was created and a confirmation email was sent, but saving the signup record failed.'
+                )
+                if (data.session) navigate('/account')
+                return
+            }
+
+            setMessage(
+                data.session
+                    ? 'Account created successfully.'
+                    : 'Account created. Check your email for a confirmation link before logging in.'
+            )
+            if (data.session) navigate('/account')
+        } catch (error) {
+            setMessage(`Sign-up failed: ${error instanceof Error ? error.message : 'Please try again.'}`)
+        } finally {
+            setLoading(false)
         }
+    }
 
-        const { error: submissionError } = await supabase
-            .from('signup_submissions')
-            .insert({ username: normalizedUsername, email: email.trim() })
+    async function handleResendConfirmation() {
+        setMessage('')
+        setLoading(true)
 
-        if (submissionError) {
-            console.error('Saving sign-up details failed:', submissionError.message)
-            setMessage('Your account was created, but saving the signup record failed.')
-            return
+        try {
+            const { error } = await supabase.auth.resend({
+                type: 'signup',
+                email: email.trim(),
+                options: { emailRedirectTo: `${window.location.origin}/confirmed` },
+            })
+
+            if (error) {
+                setMessage(`Could not resend confirmation email: ${error.message}`)
+                return
+            }
+
+            setMessage('If an unconfirmed account exists for this email, a new confirmation link has been sent.')
+        } catch (error) {
+            setMessage(`Could not resend confirmation email: ${error instanceof Error ? error.message : 'Please try again.'}`)
+        } finally {
+            setLoading(false)
         }
-
-        setMessage('Account created. ')
 
     }
 
@@ -80,15 +111,7 @@ function Signup(){
     <form onSubmit={handleSubmit}>
         <div className="Signup-container">
             <div className="heading1">SIGN UP</div>
-            <div className="Sign-in-with-button">
-                <button className="Sign-in-with-google" type="button" onClick={handleGoogleSignIn} disabled={googleSignInLoading}>
-                    {googleSignInLoading ? 'Redirecting...' : 'Sign in with Google'}
-                </button>
-                <div className="google">
-                    <img src={google} alt="google"></img>
-                </div>
-            </div>
-            <div className="heading1">OR</div>
+
             <div className="Form">
                 <div className="inputs">
                     <input className="username" type="text" value={username}
@@ -96,6 +119,7 @@ function Signup(){
                         onChange={(event) => setUserName(event.target.value)}
                         placeholder="USERNAME" />
                     <input className="email" type="email" value={email}
+                        required
                         onChange={(event) => setEmail(event.target.value)}
                         placeholder="EMAIL" />
                     <input className="password" type="password" value={password} required
@@ -116,8 +140,15 @@ function Signup(){
                 <div className="paragraph"> I accept the terms and conditions  </div>
                  </label>
                 </div>
-                <button className="About-us" type="submit">SUBMIT</button>
-                {message && <p role="status">{message}</p>}
+                <button className="About-us" type="submit" disabled={loading}>
+                    {loading ? 'PLEASE WAIT...' : 'SUBMIT'}
+                </button>
+                {message && <p role="status" aria-live="polite">{message}</p>}
+                {canResendConfirmation && (
+                    <button className="About-us" type="button" onClick={handleResendConfirmation} disabled={loading}>
+                        RESEND CONFIRMATION EMAIL
+                    </button>
+                )}
                 <div className="paragraph1">Already have an account? <Link to="/login">Log in</Link></div>
             </div>
         </div>

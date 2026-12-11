@@ -8,6 +8,10 @@ import NavBar from './Components/Navbar'
 import SignUp from './Pages/SignUp.jsx'
 import Login from './Pages/Login.jsx'
 import Forgot from './Pages/Forgot.jsx'
+import NewPass from './Pages/NewPass.jsx'
+import EmailConfirmed from './Pages/EmailConfirmed.jsx'
+import Account from './Pages/Account.jsx'
+
 function App() {
   return (
     <>
@@ -20,6 +24,10 @@ function App() {
         <Route path="/signup" element={<SignUp />} />
         <Route path="/login" element={<Login />} />
         <Route path="/forgot" element={<Forgot />} />
+        <Route path="/newpass" element={<NewPass/>} />
+        <Route path="/confirmed" element={<EmailConfirmed />} />
+        <Route path="/account" element={<Account />} />
+
       </Routes>
     </>
   )
