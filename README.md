@@ -1,12 +1,1 @@
-#OURBLOOMS
-
-
-REFLECTION:
-This project taught me a lot with it being our first actual practical use of what we have learned in class. Thankfully, I have been keeping up and I didn't have to learn anything new to actually get this done but more so sharpen the skills I had already gained. Things like useEffect, useState, a few aspects of system design, using components, pages, Routers, writing in css, all aided me during this project. I truly do believe I have a really good comprehension of everything inside this project, although, css is still tricky and I do end up relying on trial and error more than often.
-
-The logical aspects are really what I accel at, when making this, I had initally tried to copy what fineboy had done for the dropdown menu after hearing him explain it to me but I had realized he had really overcomplicated the process a bit and I could finish it by editing only two files without useContext being used(and my understanding of useContext is still blurry), I used useState and useEffect to be able to dynamically change the page dependin on screensize, using a screenWidth variable made inside of a hook that I exported to wherever it was needed in order to track the size.
-
-Also, its currently the night before wednesday in class, i'll probably deck this project up with comments tonight and in class on wednesday just because I have extra time before its due on thursday or i'll honestly try and see if Islam could grade it in class or something i'm not too sure.
-
-If there's any weaknesses that I feel were exposed during this project its honestly my ability to make easily readable code and also I just am terrible at CSS, and I did rely on using auto complete very often. I do understand how all the CSS in my project works but again, if I had to do it again the struggle would likely repeat itself.
 
