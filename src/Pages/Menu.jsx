@@ -1,30 +1,14 @@
 
+import { useEffect, useState } from 'react'
 import SeasonalArrangements from '../Components/Seasonal_Arrangement'
 import Services from '../Components/Services'
-import DawnBloom from '../assets/Dawn_Bloom.png'
-import Solstice from '../assets/Solstice.png'
-import WhisperGreen from '../assets/Whisper.png'
-import Clarity from '../assets/Clarity.png'
 import CallToArms from '../Components/CallToArms'
-import River from '../assets/River.png'
-import Ember from '../assets/Ember.png'
-import Skyline from '../assets/Skyline.png'
 import flowers from '../assets/flowers.png'
 import FloralAlt from '../assets/FloralAlt.png'
 import nativePlants from '../assets/nativePlants.png'
 import '../Styles/App.css'
 import '../Styles/Navbar.css'
-const SeasonalArrangementsData = [
-  { name: "DAWN BLOOM", price: 55, image: DawnBloom },
-  { name: "SOLSTICE STEMS", price: 30, image: Solstice },
-  { name: "Whisper Green", price: 30, image: WhisperGreen },
-  { name: "Clarity Petals", price: 30, image: Clarity },
-  { name: "River Blooms", price: 30, image: River },
-  { name: "MOONLIGHT MEADOW", price: 120, image: Solstice },
-  { name: "Ember Stems", price: 55, image: Ember },
-  { name: "Skyline Petals", price: 75, image: Skyline },
-  { name: "STILL WATERS", price: 250, image: flowers }
-];
+import { getProducts } from '../services/products.js'
 
 const ServicesData = [
   {
@@ -44,6 +28,40 @@ const ServicesData = [
   }
 ];
 function Menu() {
+  const [products, setProducts] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
+
+  useEffect(() => {
+    let isCurrent = true
+
+    async function loadProducts() {
+      try {
+        const { data, error: productsError } = await getProducts()
+        if (!isCurrent) return
+
+        if (productsError) {
+          console.error('Could not load products:', productsError)
+          setError('Could not load products. Try again later.')
+          return
+        }
+
+        setProducts(data ?? [])
+      } catch (loadError) {
+        if (!isCurrent) return
+        console.error('Could not load products:', loadError)
+        setError('Could not load products. Try again later.')
+      } finally {
+        if (isCurrent) setLoading(false)
+      }
+    }
+
+    loadProducts()
+    return () => {
+      isCurrent = false
+    }
+  }, [])
+
   return (
     <div className="menu">
       <div className="menu-header">
@@ -56,13 +74,14 @@ function Menu() {
         </div>
 
         <div className="seasonal-arrangements">
-          {/* Pulling seasonal arrangement's data from the SeasonalArrangementsData array and mapping it to the SeasonalArrangements component */}
-          {SeasonalArrangementsData.map((SeasonalArrangementData, index) => (
+          {loading && <p role="status">Loading products…</p>}
+          {!loading && error && <p role="alert">{error}</p>}
+          {!loading && !error && products.map((product) => (
             <SeasonalArrangements
-              key={index}
-              name={SeasonalArrangementData.name}
-              price={SeasonalArrangementData.price}
-              image={SeasonalArrangementData.image}
+              key={product.id}
+              name={product.name}
+              price={product.price}
+              image={product.image_url}
             />
           ))}
         </div>

@@ -43,15 +43,22 @@ html, body {
 .seasonal-section,
 .services-section {
     display: grid;
-    grid-template-columns: 230px 70%;
     gap: 24px;
     align-items: start;
     margin: 32px 0;
 }
 
+.seasonal-section {
+    grid-template-columns: 230px minmax(0, 1fr);
+}
+
+.services-section {
+    grid-template-columns: 230px 70%;
+}
+
 .seasonal-arrangements{
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 50%));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 24px;
     width: 100%;
     align-items: start;
@@ -87,7 +94,7 @@ html, body {
     }
 
     .seasonal-arrangements {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: 1fr;
         gap: 16px;
     }
 
