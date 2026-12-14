@@ -12,6 +12,9 @@ import NewPass from './Pages/NewPass.jsx'
 import EmailConfirmed from './Pages/EmailConfirmed.jsx'
 import Account from './Pages/Account.jsx'
 import Cart from './Pages/Cart.jsx'
+import Checkout from './Pages/Checkout.jsx'
+import OrderConfirmation from './Pages/OrderConfirmation.jsx'
+import ProtectedRoute from './Components/ProtectedRoute.jsx'
 
 function App() {
   return (
@@ -29,6 +32,16 @@ function App() {
         <Route path="/confirmed" element={<EmailConfirmed />} />
         <Route path="/account" element={<Account />} />
         <Route path="/cart" element={<Cart />} />
+        <Route path="/checkout" element={
+          <ProtectedRoute>
+            <Checkout />
+          </ProtectedRoute>
+        } />
+        <Route path="/order-confirmation/:id" element={
+          <ProtectedRoute>
+            <OrderConfirmation />
+          </ProtectedRoute>
+        } />
 
       </Routes>
     </>

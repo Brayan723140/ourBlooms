@@ -1,0 +1,139 @@
+import { useState } from 'react'
+import { Link, Navigate, useNavigate } from 'react-router-dom'
+import { useAuth } from '../context/AuthContext.jsx'
+import { useCart } from '../context/CartContext.jsx'
+import { createOrder } from '../services/orders.js'
+import { formatPrice } from '../utils/formatPrice.js'
+import '../Styles/Shop.css'
+
+function Checkout() {
+    const { user } = useAuth()
+    const { cartItems, cartTotal, clearCart } = useCart()
+    const navigate = useNavigate()
+    const [customer, setCustomer] = useState({
+        customer_name: user.user_metadata?.full_name ?? '',
+        email: user.email ?? '',
+        phone: '',
+        address: '',
+    })
+    const [validationError, setValidationError] = useState('')
+    const [submissionError, setSubmissionError] = useState('')
+    const [isSubmitting, setIsSubmitting] = useState(false)
+
+    if (cartItems.length === 0) {
+        return <Navigate to="/cart" replace />
+    }
+
+    function updateCustomer(event) {
+        const { name, value } = event.target
+        setCustomer((currentCustomer) => ({ ...currentCustomer, [name]: value }))
+    }
+
+    function validateCustomer() {
+        if (!customer.customer_name.trim()) return 'Please enter your full name.'
+        if (!customer.email.trim() || !customer.email.includes('@')) {
+            return 'Please enter a valid email address containing @.'
+        }
+        if (customer.phone.replace(/\D/g, '').length < 10) {
+            return 'Please enter a phone number with at least 10 digits.'
+        }
+        if (!customer.address.trim()) return 'Please enter your delivery address.'
+        return ''
+    }
+
+    async function handleSubmit(event) {
+        event.preventDefault()
+        setSubmissionError('')
+        const problem = validateCustomer()
+        setValidationError(problem)
+        if (problem) return
+
+        setIsSubmitting(true)
+        try {
+            const { data, error } = await createOrder(customer, cartItems, cartTotal)
+            if (error) {
+                console.error('Could not place order:', error)
+                setSubmissionError('We could not place your order. Please try again.')
+                return
+            }
+
+            clearCart()
+            navigate(`/order-confirmation/${data.id}`)
+        } catch (error) {
+            console.error('Could not place order:', error)
+            setSubmissionError('We could not place your order. Please try again.')
+        } finally {
+            setIsSubmitting(false)
+        }
+    }
+
+    return (
+        <main className="shop-page">
+            <h1 className="heading1">Checkout</h1>
+            <div className="checkout-layout">
+                <form className="checkout-form" onSubmit={handleSubmit} noValidate>
+                    <label htmlFor="customer_name">Full name</label>
+                    <input
+                        id="customer_name"
+                        name="customer_name"
+                        autoComplete="name"
+                        value={customer.customer_name}
+                        onChange={updateCustomer}
+                    />
+
+                    <label htmlFor="email">Email</label>
+                    <input
+                        id="email"
+                        name="email"
+                        type="email"
+                        autoComplete="email"
+                        value={customer.email}
+                        onChange={updateCustomer}
+                    />
+
+                    <label htmlFor="phone">Phone</label>
+                    <input
+                        id="phone"
+                        name="phone"
+                        type="tel"
+                        autoComplete="tel"
+                        value={customer.phone}
+                        onChange={updateCustomer}
+                    />
+
+                    <label htmlFor="address">Delivery address</label>
+                    <textarea
+                        id="address"
+                        name="address"
+                        autoComplete="street-address"
+                        rows="3"
+                        value={customer.address}
+                        onChange={updateCustomer}
+                    />
+
+                    {validationError && <p className="shop-error" role="alert">{validationError}</p>}
+                    {submissionError && <p className="shop-error" role="alert">{submissionError}</p>}
+                    <button className="shop-button" type="submit" disabled={isSubmitting}>
+                        {isSubmitting ? 'Placing order…' : 'Place order'}
+                    </button>
+                </form>
+
+                <aside className="order-summary">
+                    <h2 className="heading3">Order summary</h2>
+                    <ul>
+                        {cartItems.map((item) => (
+                            <li key={item.id}>
+                                <span>{item.name} × {item.quantity}</span>
+                                <strong>{formatPrice(Number(item.price) * item.quantity)}</strong>
+                            </li>
+                        ))}
+                    </ul>
+                    <p className="paragraph1">Total <strong>{formatPrice(cartTotal)}</strong></p>
+                    <Link to="/cart">Return to cart</Link>
+                </aside>
+            </div>
+        </main>
+    )
+}
+
+export default Checkout
