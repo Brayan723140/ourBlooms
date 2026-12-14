@@ -158,6 +158,12 @@
     gap: 10px;
 }
 
+.checkout-fields-row > div > label {
+    display: flex;
+    min-height: 2.8em;
+    align-items: flex-end;
+}
+
 .name-fields {
     grid-template-columns: repeat(3, minmax(0, 1fr));
 }
@@ -246,6 +252,13 @@
     color: #24231f;
 }
 
+@media (max-width: 1100px) {
+    .checkout-layout {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+}
+
 @media (max-width: 600px) {
     .shop-page {
         margin-top: 28px;
@@ -279,11 +292,6 @@
 
     .cart-summary .shop-button {
         width: 100%;
-    }
-
-    .checkout-layout {
-        grid-template-columns: 1fr;
-        gap: 28px;
     }
 
     .checkout-fields-row {
