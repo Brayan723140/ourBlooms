@@ -140,6 +140,32 @@
     font-weight: 600;
 }
 
+.checkout-form label span {
+    color: #6b6962;
+    font-size: 0.9em;
+    font-weight: 400;
+}
+
+.checkout-fields-row {
+    display: grid;
+    gap: 12px;
+}
+
+.checkout-fields-row > div {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.name-fields {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.address-fields {
+    grid-template-columns: 1.2fr 1.2fr 1fr;
+}
+
 .checkout-form input,
 .checkout-form textarea {
     box-sizing: border-box;
@@ -258,6 +284,10 @@
     .checkout-layout {
         grid-template-columns: 1fr;
         gap: 28px;
+    }
+
+    .checkout-fields-row {
+        grid-template-columns: 1fr;
     }
 
     .checkout-form .shop-button {

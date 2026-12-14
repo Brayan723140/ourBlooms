@@ -72,9 +72,17 @@ function OrderConfirmation() {
         )
     }
 
+    const customerName = [
+        order.first_name,
+        order.middle_name,
+        order.last_name,
+    ].filter(Boolean).join(' ') || order.customer_name
+    const cityLine = [order.city, order.state].filter(Boolean).join(', ')
+    const cityAndPostalCode = [cityLine, order.postal_code].filter(Boolean).join(' ')
+
     return (
         <main className="shop-page confirmation-page">
-            <h1 className="heading1">Thank you, {order.customer_name}!</h1>
+            <h1 className="heading1">Thank you, {customerName}!</h1>
             <p className="paragraph1">Your order number is <strong>{order.id}</strong>.</p>
             <h2 className="heading3">Order details</h2>
             <ul className="confirmation-items">
@@ -88,7 +96,9 @@ function OrderConfirmation() {
             <p className="paragraph1 confirmation-total">Total: <strong>{formatPrice(order.total)}</strong></p>
             <section className="delivery-address">
                 <h2 className="heading4">Delivery address</h2>
-                <p className="paragraph1">{order.address}</p>
+                <p className="paragraph1">{order.street_address || order.address}</p>
+                {order.apartment && <p className="paragraph1">{order.apartment}</p>}
+                {cityAndPostalCode && <p className="paragraph1">{cityAndPostalCode}</p>}
             </section>
             <Link className="shop-button" to="/menu">Keep shopping</Link>
         </main>

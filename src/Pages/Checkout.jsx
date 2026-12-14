@@ -6,15 +6,32 @@ import { createOrder } from '../services/orders.js'
 import { formatPrice } from '../utils/formatPrice.js'
 import '../Styles/Shop.css'
 
+function getNameParts(fullName) {
+    const parts = fullName.trim().split(/\s+/).filter(Boolean)
+    if (parts.length < 2) {
+        return { first_name: parts[0] ?? '', middle_name: '', last_name: '' }
+    }
+
+    return {
+        first_name: parts[0],
+        middle_name: parts.slice(1, -1).join(' '),
+        last_name: parts[parts.length - 1],
+    }
+}
+
 function Checkout() {
     const { user } = useAuth()
     const { cartItems, cartTotal, clearCart } = useCart()
     const navigate = useNavigate()
     const [customer, setCustomer] = useState({
-        customer_name: user.user_metadata?.full_name ?? '',
+        ...getNameParts(user.user_metadata?.full_name ?? ''),
         email: user.email ?? '',
         phone: '',
-        address: '',
+        street_address: '',
+        apartment: '',
+        city: '',
+        state: '',
+        postal_code: '',
     })
     const [validationError, setValidationError] = useState('')
     const [submissionError, setSubmissionError] = useState('')
@@ -30,14 +47,18 @@ function Checkout() {
     }
 
     function validateCustomer() {
-        if (!customer.customer_name.trim()) return 'Please enter your full name.'
+        if (!customer.first_name.trim()) return 'Please enter your first name.'
+        if (!customer.last_name.trim()) return 'Please enter your last name.'
         if (!customer.email.trim() || !customer.email.includes('@')) {
             return 'Please enter a valid email address containing @.'
         }
         if (customer.phone.replace(/\D/g, '').length < 10) {
             return 'Please enter a phone number with at least 10 digits.'
         }
-        if (!customer.address.trim()) return 'Please enter your delivery address.'
+        if (!customer.street_address.trim()) return 'Please enter your street address.'
+        if (!customer.city.trim()) return 'Please enter your city.'
+        if (!customer.state.trim()) return 'Please enter your state or province.'
+        if (!customer.postal_code.trim()) return 'Please enter your ZIP or postal code.'
         return ''
     }
 
@@ -72,14 +93,38 @@ function Checkout() {
             <h1 className="heading1">Checkout</h1>
             <div className="checkout-layout">
                 <form className="checkout-form" onSubmit={handleSubmit} noValidate>
-                    <label htmlFor="customer_name">Full name</label>
-                    <input
-                        id="customer_name"
-                        name="customer_name"
-                        autoComplete="name"
-                        value={customer.customer_name}
-                        onChange={updateCustomer}
-                    />
+                    <div className="checkout-fields-row name-fields">
+                        <div>
+                            <label htmlFor="first_name">First name</label>
+                            <input
+                                id="first_name"
+                                name="first_name"
+                                autoComplete="given-name"
+                                value={customer.first_name}
+                                onChange={updateCustomer}
+                            />
+                        </div>
+                        <div>
+                            <label htmlFor="middle_name">Middle name <span>(optional)</span></label>
+                            <input
+                                id="middle_name"
+                                name="middle_name"
+                                autoComplete="additional-name"
+                                value={customer.middle_name}
+                                onChange={updateCustomer}
+                            />
+                        </div>
+                        <div>
+                            <label htmlFor="last_name">Last name</label>
+                            <input
+                                id="last_name"
+                                name="last_name"
+                                autoComplete="family-name"
+                                value={customer.last_name}
+                                onChange={updateCustomer}
+                            />
+                        </div>
+                    </div>
 
                     <label htmlFor="email">Email</label>
                     <input
@@ -101,15 +146,56 @@ function Checkout() {
                         onChange={updateCustomer}
                     />
 
-                    <label htmlFor="address">Delivery address</label>
-                    <textarea
-                        id="address"
-                        name="address"
-                        autoComplete="street-address"
-                        rows="3"
-                        value={customer.address}
+                    <label htmlFor="street_address">Street address</label>
+                    <input
+                        id="street_address"
+                        name="street_address"
+                        autoComplete="address-line1"
+                        value={customer.street_address}
                         onChange={updateCustomer}
                     />
+
+                    <label htmlFor="apartment">Apartment, suite, or unit <span>(optional)</span></label>
+                    <input
+                        id="apartment"
+                        name="apartment"
+                        autoComplete="address-line2"
+                        value={customer.apartment}
+                        onChange={updateCustomer}
+                    />
+
+                    <div className="checkout-fields-row address-fields">
+                        <div>
+                            <label htmlFor="city">City</label>
+                            <input
+                                id="city"
+                                name="city"
+                                autoComplete="address-level2"
+                                value={customer.city}
+                                onChange={updateCustomer}
+                            />
+                        </div>
+                        <div>
+                            <label htmlFor="state">State / Province</label>
+                            <input
+                                id="state"
+                                name="state"
+                                autoComplete="address-level1"
+                                value={customer.state}
+                                onChange={updateCustomer}
+                            />
+                        </div>
+                        <div>
+                            <label htmlFor="postal_code">ZIP / Postal code</label>
+                            <input
+                                id="postal_code"
+                                name="postal_code"
+                                autoComplete="postal-code"
+                                value={customer.postal_code}
+                                onChange={updateCustomer}
+                            />
+                        </div>
+                    </div>
 
                     {validationError && <p className="shop-error" role="alert">{validationError}</p>}
                     {submissionError && <p className="shop-error" role="alert">{submissionError}</p>}

@@ -11,7 +11,7 @@ The database/API checks below were run against the local Supabase project on 202
 | T5 | Manual check needed | Remove all products and verify the empty-cart message and unavailable checkout action. |
 | T6 | Manual check needed | Sign out, visit `/checkout`, and verify redirect to `/login`. |
 | T7 | Manual check needed | Submit an empty phone and invalid email separately; verify specific errors and no order is created. |
-| T8 | API verified | An authenticated local test user inserted one order and three order items; test users and their orders were cleaned up. Complete the checkout UI walkthrough in the browser. |
+| T8 | API verified | An authenticated local test user inserted one order with split name/address fields and three order items; test users and their orders were cleaned up. Complete the checkout UI walkthrough in the browser. |
 | T9 | API verified | Read the saved order and its nested order items again from the database. Refresh the confirmation page in the browser to complete the visual check. |
 | T10 | RLS verified | A second authenticated user could not read the first user's order, and could not insert items into it. |
 | T11 | API verified | Changed a product price after creating an order and confirmed the saved `unit_price` remained unchanged; restored the product price. |
