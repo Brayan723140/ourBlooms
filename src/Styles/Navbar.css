@@ -72,6 +72,24 @@ nav .name a:focus-visible {
     color: grey;
 }
 
+.shop-add-button {
+    min-height: 44px;
+    padding: 10px 18px;
+    border: 0;
+    border-radius: 999px;
+    background: #ffc800;
+    color: #24231f;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.shop-add-button:disabled {
+    background: #e8e4da;
+    color: #6b6962;
+    cursor: not-allowed;
+}
+
 .nav-error {
     position: absolute;
     top: 100%;

@@ -6,6 +6,7 @@ import icons from '../assets/Icons.png'
 import account from '../assets/account.png'
 import '../Styles/Navbar.css'
 import { useAuth } from '../context/AuthContext.jsx'
+import { useCart } from '../context/CartContext.jsx'
 
 function Navbar() {
     const screenWidth = useScreenSize()
@@ -13,6 +14,7 @@ function Navbar() {
     const [logoutError, setLogoutError] = useState('')
     const isMobile = screenWidth < 768
     const { user, loading, logOut } = useAuth()
+    const { cartCount } = useCart()
     const navigate = useNavigate()
 
     async function handleLogOut() {
@@ -39,6 +41,9 @@ function Navbar() {
                     <li className="menu-item"><NavLink to="/menu" onClick={() => setIsMenuOpen(false)}>MENU</NavLink></li>
                     <li className="menu-item"><NavLink to="/about" onClick={() => setIsMenuOpen(false)}>ABOUT</NavLink></li>
                     <li className="menu-item"><NavLink to="/contact" onClick={() => setIsMenuOpen(false)}>CONTACT</NavLink></li>
+                    <li className="menu-item">
+                        <NavLink to="/cart" onClick={() => setIsMenuOpen(false)}>CART ({cartCount})</NavLink>
+                    </li>
                     {!loading && (user ? (
                         <>
                             <li className="menu-item"><NavLink to="/account" onClick={() => setIsMenuOpen(false)}>ACCOUNT</NavLink></li>

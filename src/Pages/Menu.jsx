@@ -9,6 +9,7 @@ import nativePlants from '../assets/nativePlants.png'
 import '../Styles/App.css'
 import '../Styles/Navbar.css'
 import { getProducts } from '../services/products.js'
+import { useCart } from '../context/CartContext.jsx'
 
 const ServicesData = [
   {
@@ -28,6 +29,7 @@ const ServicesData = [
   }
 ];
 function Menu() {
+  const { addToCart } = useCart()
   const [products, setProducts] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -82,6 +84,8 @@ function Menu() {
               name={product.name}
               price={product.price}
               image={product.image_url}
+              stock={product.stock}
+              onAddToCart={() => addToCart(product)}
             />
           ))}
         </div>
