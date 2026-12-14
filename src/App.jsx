@@ -11,6 +11,7 @@ import Forgot from './Pages/Forgot.jsx'
 import NewPass from './Pages/NewPass.jsx'
 import EmailConfirmed from './Pages/EmailConfirmed.jsx'
 import Account from './Pages/Account.jsx'
+import Cart from './Pages/Cart.jsx'
 
 function App() {
   return (
@@ -27,6 +28,7 @@ function App() {
         <Route path="/newpass" element={<NewPass/>} />
         <Route path="/confirmed" element={<EmailConfirmed />} />
         <Route path="/account" element={<Account />} />
+        <Route path="/cart" element={<Cart />} />
 
       </Routes>
     </>
