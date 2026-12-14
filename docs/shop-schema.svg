@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="650" viewBox="0 0 1280 650" role="img" aria-labelledby="title description">
+  <title id="title">OurBlooms shop database relationships</title>
+  <desc id="description">Auth users have many orders. Orders have many order items. Products have many order items.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#556b55"/>
+    </marker>
+    <style>
+      .title { font: 700 28px Outfit, sans-serif; fill: #283d2f; }
+      .table-title { font: 700 20px Outfit, sans-serif; fill: #fffdf9; }
+      .field { font: 15px Outfit, sans-serif; fill: #24231f; }
+      .relation { font: 600 14px Outfit, sans-serif; fill: #556b55; }
+      .table { fill: #fffdf9; stroke: #556b55; stroke-width: 2; }
+      .header { fill: #556b55; }
+      .line { fill: none; stroke: #556b55; stroke-width: 2.5; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect width="1280" height="650" fill="#fffdf9"/>
+  <text x="40" y="52" class="title">OurBlooms shop database</text>
+
+  <g>
+    <rect x="40" y="205" width="250" height="155" rx="12" class="table"/>
+    <path d="M40 217a12 12 0 0 1 12-12h226a12 12 0 0 1 12 12v38H40z" class="header"/>
+    <text x="60" y="241" class="table-title">auth.users</text>
+    <text x="60" y="286" class="field">id uuid · PK</text>
+    <text x="60" y="316" class="field">Supabase Auth account</text>
+  </g>
+
+  <g>
+    <rect x="370" y="140" width="330" height="330" rx="12" class="table"/>
+    <path d="M370 152a12 12 0 0 1 12-12h306a12 12 0 0 1 12 12v38H370z" class="header"/>
+    <text x="390" y="166" class="table-title">orders</text>
+    <text x="390" y="218" class="field">id bigint · PK</text>
+    <text x="390" y="248" class="field">user_id uuid · FK → auth.users.id</text>
+    <text x="390" y="278" class="field">customer_name text</text>
+    <text x="390" y="308" class="field">email text</text>
+    <text x="390" y="338" class="field">phone text</text>
+    <text x="390" y="368" class="field">address text</text>
+    <text x="390" y="398" class="field">total numeric(10,2)</text>
+    <text x="390" y="428" class="field">status, created_at</text>
+  </g>
+
+  <g>
+    <rect x="800" y="105" width="360" height="270" rx="12" class="table"/>
+    <path d="M800 117a12 12 0 0 1 12-12h336a12 12 0 0 1 12 12v38H800z" class="header"/>
+    <text x="820" y="131" class="table-title">order_items</text>
+    <text x="820" y="183" class="field">id bigint · PK</text>
+    <text x="820" y="213" class="field">order_id bigint · FK → orders.id</text>
+    <text x="820" y="243" class="field">product_id bigint · FK → products.id</text>
+    <text x="820" y="273" class="field">quantity integer</text>
+    <text x="820" y="303" class="field">unit_price numeric(10,2)</text>
+    <text x="820" y="343" class="field">Price captured when ordered</text>
+  </g>
+
+  <g>
+    <rect x="800" y="435" width="360" height="170" rx="12" class="table"/>
+    <path d="M800 447a12 12 0 0 1 12-12h336a12 12 0 0 1 12 12v38H800z" class="header"/>
+    <text x="820" y="461" class="table-title">products</text>
+    <text x="820" y="513" class="field">id bigint · PK</text>
+    <text x="820" y="543" class="field">name, description, price</text>
+    <text x="820" y="573" class="field">image_url, category, stock</text>
+  </g>
+
+  <path d="M290 282 C320 282 335 282 370 282" class="line"/>
+  <text x="300" y="268" class="relation">1 user → many orders</text>
+  <path d="M700 250 C745 250 755 220 800 220" class="line"/>
+  <text x="707" y="235" class="relation">1 order → many items</text>
+  <path d="M980 435 C980 410 980 397 980 375" class="line"/>
+  <text x="992" y="415" class="relation">1 product → many items</text>
+</svg>
