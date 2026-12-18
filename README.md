@@ -1,3 +1,3 @@
-REFLECTION 
+# Reflection
 
 Order_items stores unit_price to preserve the price each customer paid. This keeps order history accurate if the product price changes later. Products live in the database because they must be persistent and accessible to every user. Database storage makes adding, updating, and managing products easier than using a React array. The hardest test was creating an order with the correct items, and I fixed it by checking Supabase policies and insert fields.
