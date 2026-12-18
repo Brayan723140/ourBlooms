@@ -52,6 +52,23 @@ nav .name a:focus-visible {
     text-decoration: none;
 }
 
+.cart-count {
+    display: inline-flex;
+    min-width: 1.35em;
+    height: 1.35em;
+    align-items: center;
+    justify-content: center;
+    margin-left: 0.2em;
+    border-radius: 50%;
+    background: #c62828;
+    color: #fff;
+    font-size: 0.72em;
+    font-weight: 700;
+    letter-spacing: 0;
+    line-height: 1;
+    vertical-align: super;
+}
+
 .menu-item a:hover,
 .menu-item a:focus-visible {
     color: grey;
@@ -145,6 +162,7 @@ nav hr {
         top: 100%;
         right: 0;
         left: 0;
+        flex: initial;
         flex-direction: column;
         align-items: flex-start;
         gap: 16px;

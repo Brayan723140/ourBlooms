@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link, Navigate, useNavigate } from 'react-router-dom'
+import { Link, Navigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext.jsx'
 import { useCart } from '../context/CartContext.jsx'
 import { createOrder } from '../services/orders.js'
@@ -22,9 +22,14 @@ function getNameParts(fullName) {
 function Checkout() {
     const { user } = useAuth()
     const { cartItems, cartTotal, clearCart } = useCart()
-    const navigate = useNavigate()
+    const userMetadata = user.user_metadata ?? {}
+    const savedName = [
+        userMetadata.first_name,
+        userMetadata.middle_name,
+        userMetadata.last_name,
+    ].filter(Boolean).join(' ') || userMetadata.full_name || userMetadata.name || ''
     const [customer, setCustomer] = useState({
-        ...getNameParts(user.user_metadata?.full_name ?? ''),
+        ...getNameParts(savedName),
         email: user.email ?? '',
         phone: '',
         street_address: '',
@@ -36,6 +41,11 @@ function Checkout() {
     const [validationError, setValidationError] = useState('')
     const [submissionError, setSubmissionError] = useState('')
     const [isSubmitting, setIsSubmitting] = useState(false)
+    const [placedOrderId, setPlacedOrderId] = useState(null)
+
+    if (placedOrderId) {
+        return <Navigate to={`/order-confirmation/${placedOrderId}`} replace />
+    }
 
     if (cartItems.length === 0) {
         return <Navigate to="/cart" replace />
@@ -78,8 +88,8 @@ function Checkout() {
                 return
             }
 
+            setPlacedOrderId(data.id)
             clearCart()
-            navigate(`/order-confirmation/${data.id}`)
         } catch (error) {
             console.error('Could not place order:', error)
             setSubmissionError('We could not place your order. Please try again.')

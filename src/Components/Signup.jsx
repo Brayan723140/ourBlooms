@@ -4,6 +4,8 @@ import { Link, useNavigate } from 'react-router-dom'
 import { supabase } from '../database/supabase.js'
 
 function Signup(){
+    const [firstName, setFirstName] = useState('')
+    const [lastName, setLastName] = useState('')
     const [username, setUserName] = useState('')
     const [email, setEmail] = useState('')
     const [password, setPassword] = useState('')
@@ -16,9 +18,15 @@ function Signup(){
 
     async function handleSubmit(event) {
         event.preventDefault()
+        const normalizedFirstName = firstName.trim()
+        const normalizedLastName = lastName.trim()
         const normalizedUsername = username.trim()
         const normalizedEmail = email.trim()
 
+        if (!normalizedFirstName || !normalizedLastName) {
+            setMessage('Please enter your first and last name.')
+            return
+        }
         if (normalizedUsername.length < 1 || normalizedUsername.length > 50) {
             setMessage('Username must be between 1 and 50 characters.')
             return
@@ -42,7 +50,11 @@ setCanResendConfirmation(false)
                 email: normalizedEmail,
                 password,
                 options: {
-                    data: { username: normalizedUsername },
+                    data: {
+                        first_name: normalizedFirstName,
+                        last_name: normalizedLastName,
+                        username: normalizedUsername,
+                    },
                     emailRedirectTo: `${window.location.origin}/confirmed`,
                 },
             })
@@ -114,6 +126,26 @@ setCanResendConfirmation(false)
 
             <div className="Form">
                 <div className="inputs">
+                    <input
+                        className="username"
+                        type="text"
+                        value={firstName}
+                        autoComplete="given-name"
+                        aria-label="First name"
+                        required
+                        onChange={(event) => setFirstName(event.target.value)}
+                        placeholder="FIRST NAME"
+                    />
+                    <input
+                        className="username"
+                        type="text"
+                        value={lastName}
+                        autoComplete="family-name"
+                        aria-label="Last name"
+                        required
+                        onChange={(event) => setLastName(event.target.value)}
+                        placeholder="LAST NAME"
+                    />
                     <input className="username" type="text" value={username}
                         maxLength={50} required
                         onChange={(event) => setUserName(event.target.value)}

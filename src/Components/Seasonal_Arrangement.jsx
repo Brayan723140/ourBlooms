@@ -3,7 +3,15 @@ import '../Styles/App.css'
 import '../Styles/Navbar.css'
 import { formatPrice } from '../utils/formatPrice.js'
 
-function Seasonal_Arrangements({ name, price, image, stock, onAddToCart }) {
+function Seasonal_Arrangements({ name, price, image, stock, authLoading, canAddToCart, onAddToCart }) {
+    const buttonLabel = stock === 0
+        ? 'Sold out'
+        : authLoading
+            ? 'Checking account…'
+            : canAddToCart
+                ? 'Add to cart'
+                : 'Sign in to add'
+
     return (
         <div className="seasonal-item">
             <h2 className="heading2 seasonal-title">{name}</h2>
@@ -13,9 +21,9 @@ function Seasonal_Arrangements({ name, price, image, stock, onAddToCart }) {
                 className="shop-add-button"
                 type="button"
                 onClick={onAddToCart}
-                disabled={stock === 0}
+                disabled={stock === 0 || authLoading}
             >
-                {stock === 0 ? 'Sold out' : 'Add to cart'}
+                {buttonLabel}
             </button>
         </div>
     )

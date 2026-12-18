@@ -8,7 +8,7 @@
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "db:start": "supabase start",
+    "db:start": "node scripts/start-supabase.js",
     "db:stop": "supabase stop"
   },
   "dependencies": {

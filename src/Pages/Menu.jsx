@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import SeasonalArrangements from '../Components/Seasonal_Arrangement'
 import Services from '../Components/Services'
 import CallToArms from '../Components/CallToArms'
@@ -10,6 +11,7 @@ import '../Styles/App.css'
 import '../Styles/Navbar.css'
 import { getProducts } from '../services/products.js'
 import { useCart } from '../context/CartContext.jsx'
+import { useAuth } from '../context/AuthContext.jsx'
 
 const ServicesData = [
   {
@@ -30,9 +32,21 @@ const ServicesData = [
 ];
 function Menu() {
   const { addToCart } = useCart()
+  const { user, loading: authLoading } = useAuth()
+  const navigate = useNavigate()
   const [products, setProducts] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+
+  function handleAddToCart(product) {
+    if (authLoading) return
+    if (!user) {
+      navigate('/login')
+      return
+    }
+
+    addToCart(product)
+  }
 
   useEffect(() => {
     let isCurrent = true
@@ -85,7 +99,9 @@ function Menu() {
               price={product.price}
               image={product.image_url}
               stock={product.stock}
-              onAddToCart={() => addToCart(product)}
+              authLoading={authLoading}
+              canAddToCart={Boolean(user)}
+              onAddToCart={() => handleAddToCart(product)}
             />
           ))}
         </div>

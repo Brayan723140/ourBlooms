@@ -41,9 +41,19 @@ function Navbar() {
                     <li className="menu-item"><NavLink to="/menu" onClick={() => setIsMenuOpen(false)}>MENU</NavLink></li>
                     <li className="menu-item"><NavLink to="/about" onClick={() => setIsMenuOpen(false)}>ABOUT</NavLink></li>
                     <li className="menu-item"><NavLink to="/contact" onClick={() => setIsMenuOpen(false)}>CONTACT</NavLink></li>
-                    <li className="menu-item">
-                        <NavLink to="/cart" onClick={() => setIsMenuOpen(false)}>CART ({cartCount})</NavLink>
-                    </li>
+                    {user && (
+                        <li className="menu-item">
+                            <NavLink
+                                to="/cart"
+                                onClick={() => setIsMenuOpen(false)}
+                                aria-label={`Cart, ${cartCount} ${cartCount === 1 ? 'item' : 'items'}`}
+                            >
+                                CART {cartCount > 0 && (
+                                    <span className="cart-count" aria-hidden="true">{cartCount}</span>
+                                )}
+                            </NavLink>
+                        </li>
+                    )}
                     {!loading && (user ? (
                         <>
                             <li className="menu-item"><NavLink to="/account" onClick={() => setIsMenuOpen(false)}>ACCOUNT</NavLink></li>
